@@ -1,0 +1,280 @@
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+/* 시작 화면 */
+.start-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.start-content {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 60px 40px;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 500px;
+  width: 100%;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.game-title {
+  font-size: 48px;
+  font-weight: 700;
+  color: #D4372A;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.game-description {
+  font-size: 18px;
+  color: #666;
+  margin-bottom: 40px;
+  line-height: 1.6;
+}
+
+.start-button {
+  background: linear-gradient(135deg, #D4372A 0%, #FF6B6B 100%);
+  color: white;
+  border: none;
+  padding: 18px 48px;
+  font-size: 20px;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(212, 55, 42, 0.4);
+  margin-bottom: 40px;
+}
+
+.start-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 30px rgba(212, 55, 42, 0.6);
+}
+
+.start-button:active {
+  transform: translateY(-1px);
+}
+
+.game-info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 30px;
+  border-top: 2px solid #f0f0f0;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 16px;
+  color: #555;
+}
+
+.info-icon {
+  font-size: 24px;
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  .start-content {
+    padding: 40px 30px;
+  }
+
+  .game-title {
+    font-size: 36px;
+  }
+
+  .game-description {
+    font-size: 16px;
+  }
+
+  .start-button {
+    padding: 16px 40px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .start-content {
+    padding: 30px 20px;
+  }
+
+  .game-title {
+    font-size: 28px;
+  }
+
+  .game-description {
+    font-size: 14px;
+  }
+
+  .info-item {
+    font-size: 14px;
+  }
+}
+
+/* 프리뷰 오버레이 */
+.preview-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* 카운트다운 오버레이 (블러 없음) */
+.countdown-overlay {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.countdown-message {
+  background: linear-gradient(135deg, #D4372A 0%, #FF6B6B 100%);
+  padding: 20px 40px;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(212, 55, 42, 0.5);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.countdown-number {
+  font-size: 48px;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  animation: countdownPulse 1s ease-in-out;
+  min-width: 50px;
+  text-align: center;
+}
+
+@keyframes countdownPulse {
+  0% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.countdown-message p {
+  font-size: 18px;
+  font-weight: 600;
+  color: white;
+  margin: 0;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.preview-message {
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  padding: 40px 60px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: scaleIn 0.4s ease-out;
+}
+
+.preview-message h3 {
+  font-size: 28px;
+  color: #D4372A;
+  margin-bottom: 12px;
+}
+
+.preview-message p {
+  font-size: 16px;
+  color: #666;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .preview-message {
+    padding: 30px 40px;
+  }
+
+  .preview-message h3 {
+    font-size: 22px;
+  }
+
+  .preview-message p {
+    font-size: 14px;
+  }
+
+  .countdown-message {
+    padding: 16px 28px;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .countdown-number {
+    font-size: 40px;
+    min-width: 40px;
+  }
+
+  .countdown-message p {
+    font-size: 15px;
+  }
+}
+
